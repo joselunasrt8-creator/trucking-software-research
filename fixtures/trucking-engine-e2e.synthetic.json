@@ -1,0 +1,201 @@
+{
+  "synthetic": true,
+  "attempt": {
+    "id": "a1",
+    "carrier": "USDOT:1234567",
+    "context": "broker-x",
+    "decision_time_t0": "2026-01-10T11:00:00Z"
+  },
+  "sources": [
+    {
+      "id": "fm",
+      "class": "FMCSA",
+      "permission": "AUTHORIZED",
+      "retrieved_at": "2026-01-10T10:00:00Z",
+      "valid_from": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "cr",
+      "class": "CARRIER",
+      "permission": "AUTHORIZED",
+      "retrieved_at": "2026-01-10T10:01:00Z"
+    },
+    {
+      "id": "br",
+      "class": "BROKER",
+      "permission": "AUTHORIZED",
+      "retrieved_at": "2026-01-10T10:02:00Z"
+    },
+    {
+      "id": "lo",
+      "class": "LOAD",
+      "permission": "AUTHORIZED",
+      "retrieved_at": "2026-01-10T10:03:00Z"
+    },
+    {
+      "id": "ec",
+      "class": "ECONOMIC",
+      "permission": "AUTHORIZED",
+      "retrieved_at": "2026-01-12T10:00:00Z"
+    },
+    {
+      "id": "no",
+      "class": "CARRIER",
+      "permission": "UNAUTHORIZED",
+      "retrieved_at": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "identity_links": [
+    {
+      "id": "il1",
+      "from": "USDOT:1234567",
+      "to": "PLATFORM:bp-77",
+      "status": "CONFIRMED",
+      "evidence": "cr"
+    },
+    {
+      "id": "il2",
+      "from": "USDOT:1234567",
+      "to": "LEGAL_NAME:ACME",
+      "status": "AMBIGUOUS",
+      "evidence": "name-only"
+    }
+  ],
+  "predicates": [
+    {
+      "id": "p1",
+      "name": "authority",
+      "result": "SATISFIED",
+      "source": "fm",
+      "effective_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "p2",
+      "name": "insurance",
+      "result": "UNKNOWN",
+      "missingness": "MISSING",
+      "source": null
+    },
+    {
+      "id": "p3",
+      "name": "broker_rule",
+      "result": "UNKNOWN",
+      "missingness": "UNKNOWN",
+      "source": null
+    }
+  ],
+  "gate_events": [
+    {
+      "id": "g1",
+      "dedupe_key": "broker-x/a1/T0",
+      "decision": "REVIEW",
+      "actor": "broker-system",
+      "at": "2026-01-10T11:00:00Z",
+      "reason": null
+    },
+    {
+      "id": "g1-redelivery",
+      "dedupe_key": "broker-x/a1/T0",
+      "decision": "REVIEW",
+      "actor": "broker-system",
+      "at": "2026-01-10T11:00:00Z",
+      "reason": null
+    }
+  ],
+  "resolutions": [
+    {
+      "id": "r1",
+      "at": "2026-01-11T09:00:00Z",
+      "relation": "CONFIRMS_T0",
+      "source": "cr"
+    },
+    {
+      "id": "r2",
+      "at": "2026-01-12T09:00:00Z",
+      "relation": "CONTRADICTS_T0",
+      "source": "fm"
+    }
+  ],
+  "load_offer": {
+    "id": "l1",
+    "attempt": "a1",
+    "available_at": "2026-01-10T10:30:00Z"
+  },
+  "load_events": [
+    {
+      "id": "le1",
+      "load": "l1",
+      "event": "BOOKED",
+      "at": "2026-01-11T12:00:00Z",
+      "source": "lo"
+    },
+    {
+      "id": "le2",
+      "load": "l1",
+      "event": "DELIVERED",
+      "at": "2026-01-15T16:00:00Z",
+      "source": "lo"
+    }
+  ],
+  "economics": [
+    {
+      "id": "e1",
+      "load": "l1",
+      "kind": "REALIZED",
+      "amount": 5000,
+      "currency": "USD",
+      "basis": "invoice",
+      "source": "ec"
+    },
+    {
+      "id": "e2",
+      "load": "l1",
+      "kind": "ESTIMATED",
+      "amount": 700,
+      "currency": "USD",
+      "basis": "fuel estimate",
+      "source": "ec"
+    },
+    {
+      "id": "e3",
+      "load": "l1",
+      "kind": "HYPOTHETICAL",
+      "amount": 900,
+      "currency": "USD",
+      "basis": "counterfactual margin",
+      "source": "ec"
+    }
+  ],
+  "duplicate_costs": [
+    {
+      "id": "fuel-1",
+      "category": "FUEL",
+      "amount": 300,
+      "transaction_id": "txn-1"
+    },
+    {
+      "id": "fuel-duplicate",
+      "category": "FUEL",
+      "amount": 300,
+      "transaction_id": "txn-1"
+    }
+  ],
+  "stale_predicate": {
+    "id": "p4",
+    "name": "insurance-freshness",
+    "result": "UNKNOWN",
+    "missingness": "STALE",
+    "freshness_days": 30,
+    "evidence_age_days": 45
+  },
+  "future_only_fact": {
+    "id": "f1",
+    "source": "fm",
+    "effective_at": "2026-01-11T00:00:00Z"
+  },
+  "unavailable_load": {
+    "id": "l2",
+    "available_at": null,
+    "status": "NOT_OBSERVED"
+  }
+}
